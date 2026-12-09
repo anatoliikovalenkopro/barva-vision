@@ -185,3 +185,8 @@ html.theme-studio .bento-tile h3{font-family:'Montserrat',sans-serif;font-weight
 
 /* small labels: regular site font, a bit bolder now that it isn't monospace */
 html.theme-studio .eyebrow,.footer-label,.reel-tile-tag,.mh-tag{font-weight:600;letter-spacing:.18em}
+
+/* call-to-action band: just the button */
+.cta-band,html.theme-studio .cta-band{padding:clamp(32px,4vw,52px) 0}
+.cta-inner{justify-content:center}
+.cta-band .btn{padding:18px 40px;font-size:14px}
