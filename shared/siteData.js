@@ -82,6 +82,7 @@ export const PRICING = [
   },
   {
     id: "live-shows", tab: "Live Shows", title: "Live Shows",
+    addons: [{ name: "SECOND OPERATOR", price: "C$100" }],
     tiers: [
       { name: "SHORT SET", price: "C$250", desc: "1 to 5 songs.", feats: ["Multi-angle filming", "Audio sync with your board mix", "Full set and/or highlight film", "Colour grading", "4K delivery"] },
       { name: "FULL SET", price: "C$500", desc: "6 to 10 songs.", popular: true, feats: ["Multi-angle filming", "Audio sync with your board mix", "Full set and/or highlight film", "Colour grading", "4K delivery"] },
@@ -130,7 +131,8 @@ export function offerAsText() {
       const price = t.early ? `special price ${fr}${t.early} (regular ${fr}${t.price})` : `${fr}${t.price}`;
       return `${c.tiers.length > 1 ? `${t.name.toLowerCase()} ` : ""}${price} (${t.desc.replace(/\.$/, "").replace(/^./, (ch) => ch.toLowerCase())})`;
     });
-    lines.push(`${c.title}: ${parts.join("; ")}. Includes: ${c.tiers[0].feats.join(", ")}.`);
+    const extra = c.addons ? ` Add-ons: ${c.addons.map((a) => `${a.name.toLowerCase()} ${a.price}`).join(", ")}.` : "";
+    lines.push(`${c.title}: ${parts.join("; ")}.${extra} Includes: ${c.tiers[0].feats.join(", ")}.`);
   }
   lines.push(`Weddings: now booking ${BOOKING.year}. The first ${BOOKING.totalSpots} weddings get special launch rates (${BOOKING.spotsLeft} of ${BOOKING.totalSpots} launch spots currently available).`);
   lines.push("Wedding Film packages (launch rate, regular price in brackets):");

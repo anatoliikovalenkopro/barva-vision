@@ -61,6 +61,20 @@ export default function Prices({
           })}
         </div>
 
+        {cat.addons?.length > 0 && (
+          <Reveal className="addons-block">
+            <div className="addons-head">{cat.title} add-ons</div>
+            <div className="addons-row">
+              {cat.addons.map((t) => (
+                <div className="addon-card" key={t.name}>
+                  <span>{t.name}</span>
+                  <b>{t.price}</b>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        )}
+
         {cat.id === "wedding-films" && addons && (
           <Reveal className="addons-block">
             <div className="addons-head">Wedding add-ons</div>
