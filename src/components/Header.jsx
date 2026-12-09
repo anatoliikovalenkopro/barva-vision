@@ -22,7 +22,7 @@ export function Announce() {
   const left = BOOKING.spotsLeft;
   return (
     <a className="announce" href="#booking">
-      <b>Now booking {BOOKING.year} weddings</b> — first {BOOKING.totalSpots} couples get special launch rates
+      <b>Now booking {BOOKING.year} weddings:</b> first {BOOKING.totalSpots} couples get special launch rates
       {left < BOOKING.totalSpots ? ` · ${left} left` : ""} →
     </a>
   );
@@ -88,7 +88,7 @@ export default function Header({ path, wedding }) {
         <nav className="menu-links">
           {[NAV[0], NAV[1], { path: "/services", label: "Services" }, ...SERVICE_LINKS, NAV[3], NAV[4]].map((p, i) => (
             <Link key={p.label} to={p.path} className={path === p.path ? "active" : ""} onClick={() => setOpen(false)}>
-              <small>{String(i + 1).padStart(2, "0")}</small>{p.label}
+              {p.label}
             </Link>
           ))}
         </nav>

@@ -35,7 +35,7 @@ const SERVICES = [
   },
   {
     id: "weddings", title: "Weddings", to: "/weddings", icon: "rings", service: "Wedding Film",
-    lead: "Soft light, honest emotion and a story you'll want to watch again and again — wedding films, not staged, just felt.",
+    lead: "Soft light, honest emotion and a story you'll want to watch again and again. Wedding films, not staged, just felt.",
     points: WEDDING_SERVICES.slice(0, 4).map((s) => s.title),
     price: { ...tierOf("wedding-films"), from: true },
     note: "2027 launch rate",
@@ -43,7 +43,7 @@ const SERVICES = [
   },
   {
     id: "photography", title: "Photography", to: "/work", icon: "camera", service: "Photography",
-    lead: "Concerts, portraits, weddings and events — colour-edited, high-resolution photos at one simple hourly rate.",
+    lead: "Concerts, portraits, weddings and events. Colour-edited, high-resolution photos at one simple hourly rate.",
     points: tierOf("photography").feats || [],
     price: tierOf("photography"),
     media: [...photo("portraits", 2), ...photo("live", 1)],
@@ -68,7 +68,7 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero eyebrow="SERVICES" title="What we" em="do." visual={false} small
-        lead="Music videos, live shows, events, weddings and photography — scroll through everything we offer, or jump straight to a service." />
+        lead="Music videos, live shows, events, weddings and photography. Scroll through everything we offer, or jump straight to a service." />
       <nav className="wrap sv-jump" aria-label="Jump to a service">
         {SERVICES.map((s) => (
           <a key={s.id} href={`#sv-${s.id}`}><Icon name={s.icon} />{s.title}</a>
@@ -79,7 +79,6 @@ export default function ServicesPage() {
         <section key={s.id} id={`sv-${s.id}`} className={`sv${i % 2 ? " flip" : ""}`}>
           <div className="wrap sv-grid">
             <Reveal className="sv-copy">
-              <span className="sv-n">{String(i + 1).padStart(2, "0")}</span>
               <h2>{s.title}</h2>
               <p className="lead">{s.lead}</p>
               <ul className="sv-points">{s.points.map((p) => <li key={p}>{p}</li>)}</ul>

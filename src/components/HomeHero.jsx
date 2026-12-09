@@ -1,43 +1,41 @@
 import { useState } from "react";
+import { FILMS, PHOTOS } from "../../shared/siteData.js";
+import VideoLightbox from "./VideoLightbox.jsx";
+import { thumb } from "./Work.jsx";
 import { Link, contactLink } from "../router.jsx";
 import Icon from "./Icon.jsx";
 import { SERVICE_LINKS } from "./Header.jsx";
 
 const ICONS = SERVICE_LINKS;
 
-const EQ = [30, 62, 44, 88, 56, 100, 40, 74, 52, 90, 36, 66];
+const latest = (cat) => FILMS.find((f) => f.cat === cat);
 
-// Designed "showreel" collage — one frame per service. A real photo at public/images/hero.jpg replaces it.
-function ReelStack() {
+// Collage of real stills from the latest work. The play button opens the newest video.
+function ReelStack({ onPlay }) {
+  const music = latest("Music Video");
+  const live = latest("Concert");
+  const frames = [
+    { cls: "rs-music", label: "Music video", img: music && thumb(music.id), film: music },
+    { cls: "rs-live", label: "Live show", img: live ? thumb(live.id) : PHOTOS.live?.[0]?.sm, film: live },
+    { cls: "rs-wedding", label: "Studio", img: PHOTOS.studio?.[0]?.sm },
+    { cls: "rs-events", label: "Portrait", img: PHOTOS.portraits?.[0]?.sm },
+  ].filter((f) => f.img);
   return (
-    <div className="reel-stack" aria-hidden="true">
-      <div className="rs-frame rs-music">
-        <div className="rs-bar"><span><i />MUSIC VIDEO</span><span>4K</span></div>
-        <div className="rs-eq">{EQ.map((h, i) => <i key={i} style={{ "--h": `${h}%`, animationDelay: `${(i % 5) * -0.2}s` }} />)}</div>
-        <div className="rs-tc">00:01:24:08</div>
-      </div>
-      <div className="rs-frame rs-live">
-        <div className="rs-bar"><span><i />LIVE SHOW</span><span>CAM 2</span></div>
-        <b className="rs-live-word">LIVE</b>
-        <div className="rs-tc">00:47:10:16</div>
-      </div>
-      <div className="rs-frame rs-wedding">
-        <div className="rs-bar"><span><i />WEDDING</span><span>24 FPS</span></div>
-        <span className="rs-arch" /><span className="rs-sun" />
-        <div className="rs-tc">00:03:51:02</div>
-      </div>
-      <div className="rs-frame rs-events">
-        <div className="rs-bar"><span><i />EVENT</span><span>RAW</span></div>
-        <span className="rs-dot a" /><span className="rs-dot b" /><span className="rs-dot c" />
-        <div className="rs-tc">00:12:33:20</div>
-      </div>
-      <div className="rs-play"><Icon name="play" /><small>Showreel 2027</small></div>
+    <div className="reel-stack">
+      {frames.map((f) => (
+        <button key={f.cls} className={`rs-frame rs-photo ${f.cls}`} onClick={() => (f.film ? onPlay(f.film) : null)} tabIndex={f.film ? 0 : -1} aria-label={f.film ? `Play ${f.film.artist}, ${f.film.song}` : f.label}>
+          <img src={f.img} alt="" />
+          <span className="rs-label">{f.label}</span>
+        </button>
+      ))}
+      <button className="rs-play" onClick={() => onPlay(FILMS[0])} aria-label="Play latest video"><Icon name="play" /><small>Latest work</small></button>
     </div>
   );
 }
 
 export default function HomeHero() {
   const [hasPhoto, setHasPhoto] = useState(true);
+  const [playing, setPlaying] = useState(null);
   return (
     <section className="home-hero">
       <div className="hh-bg" aria-hidden="true">
@@ -48,16 +46,16 @@ export default function HomeHero() {
       <span className="hh-bracket top" aria-hidden="true" /><span className="hh-bracket bottom" aria-hidden="true" />
 
       <div className="wrap hh-inner">
-        <ReelStack />
+        <ReelStack onPlay={setPlaying} />
         <div className="hh-kicker"><span className="red-line" />VIDEO PRODUCTION <span className="sep">/</span> ALBERTA &amp; CANADA</div>
         <h1 className="hh-title">Bring Your<br />Story to Screen<span className="red-dot">.</span></h1>
         <p className="hh-lead">
-          Music videos, live shows, events and weddings — cinematic video production from Alberta, across
+          Cinematic music videos, live shows, events and weddings. Based in Alberta, filming across
           Canada.
         </p>
         <div className="hh-actions">
           <Link className="btn btn-red" to="/contact"><Icon name="play" />Start your project</Link>
-          <a className="btn btn-outline" href="#work"><Icon name="play" />Watch showreel</a>
+          <button className="btn btn-outline" onClick={() => setPlaying(FILMS[0])}><Icon name="play" />Watch latest work</button>
         </div>
         <div className="hh-icons">
           {ICONS.map((s) => (
@@ -69,6 +67,7 @@ export default function HomeHero() {
         </div>
       </div>
       <div className="hh-caption" aria-hidden="true">FILM <span>/</span> PHOTOGRAPHY <span>/</span> SOUND <i className="red-line" /></div>
+      <VideoLightbox film={playing} onClose={() => setPlaying(null)} />
     </section>
   );
 }

@@ -37,7 +37,7 @@ export default function VibeMatcher({ onPrefill }) {
     <div>
       <div className="plan-head">
         <h3>Vibe &amp; colour matcher</h3>
-        <p>Describe your wedding in a few words — we'll suggest a film mood and a colour palette.</p>
+        <p>Describe your wedding in a few words and we'll suggest a film mood and a colour palette.</p>
       </div>
 
       <form className="vibe-row" onSubmit={submit}>
@@ -74,7 +74,7 @@ export default function VibeMatcher({ onPrefill }) {
             <button
               className="btn"
               onClick={() => {
-                onPrefill(`Our wedding vibe: "${vibe.mood_name}" — ${vibe.description} Palette: ${vibe.palette.map((c) => c.name).join(", ")}.`);
+                onPrefill(`Our wedding vibe: "${vibe.mood_name}". ${vibe.description} Palette: ${vibe.palette.map((c) => c.name).join(", ")}.`);
                 navigate("/contact");
               }}
             >

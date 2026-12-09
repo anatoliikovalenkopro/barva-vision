@@ -17,7 +17,7 @@ export default function Booking() {
           </p>
           <ul className="check-list">
             <li>Special rate on every Wedding Film package</li>
-            <li>Only {BOOKING.totalSpots} weddings at this price — once they're gone, they're gone</li>
+            <li>Only {BOOKING.totalSpots} weddings at this price. Once they're gone, they're gone</li>
             <li>Dates confirmed with a quick, no-pressure chat</li>
           </ul>
           <Link className="btn" to={contactLink("Wedding Film")}>Reserve your date</Link>

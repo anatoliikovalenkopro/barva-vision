@@ -19,7 +19,7 @@ export default function VideoLightbox({ film, onClose }) {
       <div className="lightbox-inner" onClick={(e) => e.stopPropagation()}>
         <div className="lightbox-head">
           <div>
-            <div className="lightbox-title">{film.artist} — {film.song}</div>
+            <div className="lightbox-title">{film.artist} · {film.song}</div>
             <div className="lightbox-meta">{film.cat.toUpperCase()}</div>
           </div>
           <div className="lightbox-actions">
@@ -31,7 +31,7 @@ export default function VideoLightbox({ film, onClose }) {
         </div>
         <div className="lb-video-wrap">
           <iframe
-            title={`${film.artist} — ${film.song}`}
+            title={`${film.artist}, ${film.song}`}
             src={`https://www.youtube.com/embed/${film.id}?autoplay=1&rel=0&playsinline=1`}
             allow="autoplay; fullscreen; encrypted-media; picture-in-picture; web-share"
             referrerPolicy="strict-origin-when-cross-origin"

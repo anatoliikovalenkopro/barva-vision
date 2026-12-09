@@ -40,12 +40,12 @@ export default function Work({ cat, title = "Stories we've", em = "filmed", tint
         ) : (
           <Reveal className="film-grid">
             {films.map((f) => (
-              <button className="fcard" key={f.id} onClick={() => setPlaying(f)} aria-label={`Play ${f.artist} — ${f.song}`}>
+              <button className="fcard" key={f.id} onClick={() => setPlaying(f)} aria-label={`Play ${f.artist}, ${f.song}`}>
                 <div className="fthumb">
                   <div className="fthumb-img" style={{ backgroundImage: `url(${thumb(f.id)})` }} />
                   <span className="fplay" />
                 </div>
-                <div className="fmeta"><span>{f.artist} — {f.song}</span><span className="muted">{f.cat}</span></div>
+                <div className="fmeta"><span>{f.artist} · {f.song}</span><span className="muted">{f.cat}</span></div>
               </button>
             ))}
           </Reveal>

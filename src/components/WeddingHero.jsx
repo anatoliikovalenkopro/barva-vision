@@ -12,7 +12,7 @@ export default function WeddingHero() {
           <h1>Your wedding day,<br />told as a <em>film</em>.</h1>
           <p className="lead">
             Soft light, honest emotion and a story you'll want to watch again and again. Barva Vision films
-            weddings the way you remember them — not staged, just felt.
+            weddings the way you remember them. Not staged, just felt.
           </p>
           <div className="hero-actions">
             <Link className="btn" to={contactLink("Wedding Film")}>Check your date</Link>

@@ -32,12 +32,12 @@ function VideoGroup({ g, onPlay }) {
         </Reveal>
         <div className="film-grid">
           {g.items.map((f) => (
-            <button className="fcard" key={f.id} onClick={() => onPlay(f)} aria-label={`Play ${f.artist} — ${f.song}`}>
+            <button className="fcard" key={f.id} onClick={() => onPlay(f)} aria-label={`Play ${f.artist}, ${f.song}`}>
               <div className="fthumb">
                 <div className="fthumb-img" style={{ backgroundImage: `url(${thumb(f.id)})` }} />
                 <span className="fplay" />
               </div>
-              <div className="fmeta"><span>{f.artist} — {f.song}</span><span className="muted">{f.cat}</span></div>
+              <div className="fmeta"><span>{f.artist} · {f.song}</span><span className="muted">{f.cat}</span></div>
             </button>
           ))}
         </div>
@@ -56,7 +56,7 @@ export default function WorkPage() {
   return (
     <>
       <PageHero eyebrow="WORK" title="Our" em="work." visual={false} small
-        lead={`${total} projects and photos — music videos, live shows, studio sessions and more.`} />
+        lead={`${total} projects and photos: music videos, live shows, studio sessions and more.`} />
       <div className="wrap work-bar">
         {artists.length > 0 && <p className="worked-with"><span>Worked with</span>{artists.join(" · ")}</p>}
         <div className="tabs work-filters">

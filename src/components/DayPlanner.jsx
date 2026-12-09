@@ -36,14 +36,14 @@ export default function DayPlanner({ onPrefill }) {
   };
 
   const asText = () =>
-    plan.timeline.map((t) => `${t.time} — ${t.title}: ${t.filming_notes}`).join("\n");
+    plan.timeline.map((t) => `${t.time}  ${t.title}: ${t.filming_notes}`).join("\n");
 
   if (plan) {
     return (
       <div>
         <div className="plan-head">
           <h3>Your wedding-day filming plan</h3>
-          <p>A starting point — we'll refine it together.</p>
+          <p>A starting point. We'll refine it together.</p>
         </div>
         <div className="plan-cols">
           <ol className="timeline">

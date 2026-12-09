@@ -107,7 +107,7 @@ export default function PackageFinder({ onPrefill }) {
     <div>
       <div className="plan-head">
         <h3>Find my package</h3>
-        <p>Four quick questions — no email needed.</p>
+        <p>Four quick questions, no email needed.</p>
       </div>
       <div className="progress">
         {QUIZ.map((_, i) => <span key={i} className={i <= step ? "on" : ""} />)}
@@ -128,7 +128,7 @@ export default function PackageFinder({ onPrefill }) {
         {step > 0 && <button className="btn btn-ghost btn-sm" onClick={() => setStep(step - 1)}>Back</button>}
         {q.type === "multi" && (
           <button className="btn btn-sm" onClick={() => next(answers)}>
-            {answers.extras.length ? "See my package" : "No extras — see my package"}
+            {answers.extras.length ? "See my package" : "No extras, see my package"}
           </button>
         )}
       </div>

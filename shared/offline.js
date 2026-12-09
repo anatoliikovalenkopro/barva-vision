@@ -11,10 +11,10 @@ const find = (id) => {
 export function demoChat(text) {
   const t = text.toLowerCase();
   if (/(photo|photographer|portrait|headshot|press shot)/.test(t)) {
-    return `Yes — we also do photography for concerts, portraits, weddings and events, all at ${find("photography")}. Tell us the date and what you need in the contact form below.`;
+    return `Yes, we also do photography for concerts, portraits, weddings and events, all at ${find("photography")}. Tell us the date and what you need in the contact form below.`;
   }
   if (/(music|video clip|song|artist|band|rapper|singer|concert|live|show|gig|perform|festival|event|party|launch|corporate)/.test(t)) {
-    return `Yes — we film music videos (${find("music-videos")}), live shows (${find("live-shows")}) and events (${find("events")}). Tell us your idea, the date and the location in the contact form below and we'll reply personally with a quote.`;
+    return `Yes, we film music videos (${find("music-videos")}), live shows (${find("live-shows")}) and events (${find("events")}). Tell us your idea, the date and the location in the contact form below and we'll reply personally with a quote.`;
   }
   if (/(price|cost|how much|package|rate|\$)/.test(t)) {
     return `Music videos ${find("music-videos")}, live shows ${find("live-shows")}, events ${find("events")}. ` +
@@ -30,12 +30,12 @@ export function demoChat(text) {
     return `We're based in ${CONTACT.base} and available ${CONTACT.reach.replace(/^Across/, "across")}. Share your venue and we'll confirm the details.`;
   }
   if (/(available|availability|date|book|free)/.test(t)) {
-    return `We're booking ${BOOKING.year} — music videos, live shows, events and weddings. Send your date and a few details through the contact form below and we'll check availability and reply personally.`;
+    return `We're booking ${BOOKING.year}: music videos, live shows, events and weddings. Send your date and a few details through the contact form below and we'll check availability and reply personally.`;
   }
   if (/(hi|hello|hey)\b/.test(t)) {
     return "Hello! I can tell you about music videos, concert and event filming, our wedding packages and how it all works. What would you like to know?";
   }
-  return `I'd love to help — I can talk about packages, pricing, add-ons or booking. For anything specific, leave your details in the contact form and we'll reply personally (${CONTACT.email}).`;
+  return `I'd love to help. I can talk about packages, pricing, add-ons or booking. For anything specific, leave your details in the contact form and we'll reply personally (${CONTACT.email}).`;
 }
 
 export function demoNote(rec) {
@@ -58,7 +58,7 @@ export function demoPlan(i) {
   const ready = toMin(i.gettingReady, ceremony - 180);
   const end = toMin(i.receptionEnd, ceremony + 360);
   const timeline = [
-    { time: HHMM(ready), title: "Getting ready", filming_notes: "Details first — rings, dress, shoes, invitations — then candid moments with family and friends." },
+    { time: HHMM(ready), title: "Getting ready", filming_notes: "Details first (rings, dress, shoes, invitations), then candid moments with family and friends." },
     { time: HHMM(ceremony - 90), title: i.firstLook === "yes" ? "First look" : "Final touches & portraits", filming_notes: "Quiet, natural light, a few minutes alone." },
     { time: HHMM(ceremony - 20), title: "Guests arrive", filming_notes: `Wide shots of the venue (${(i.venueType || "venue").toLowerCase()}) and guest reactions.` },
     { time: HHMM(ceremony), title: "Ceremony", filming_notes: "Entrance, vows, rings and the first kiss, with clean audio of the vows." },
@@ -79,7 +79,7 @@ export function demoPlan(i) {
     tips: [
       "Leave 20–30 minutes of buffer around the ceremony so nothing feels rushed.",
       "Share your must-have moments with us ahead of time.",
-      "Natural light is best around golden hour — we can plan portraits for it.",
+      "Natural light is best around golden hour, and we can plan portraits for it.",
     ],
   };
 }
@@ -108,8 +108,8 @@ export function demoAnalysis(e) {
   return {
     summary: `${e.names} enquired${e.date ? ` about ${e.date}` : ""}${e.venue ? ` at ${e.venue}` : ""}.`,
     priority: e.date ? "warm" : "cold",
-    suggested_package: /wedding/i.test(e.service || "") ? "SIGNATURE (confirm after a chat)" : `${e.service || "Project"} — custom quote`,
+    suggested_package: /wedding/i.test(e.service || "") ? "SIGNATURE (confirm after a chat)" : `${e.service || "Project"}: custom quote`,
     questions_to_ask: /wedding/i.test(e.service || "") ? ["How many guests?", "How much of the day do you want filmed?", "Any must-have moments?"] : ["What's the idea or concept?", "Where and when is the shoot?", "What do you need delivered (full video, highlights, vertical clips)?"],
-    draft_reply: `Hi ${e.names},\n\nThank you so much for reaching out — we'd love to hear more${e.date ? ` about your plans for ${e.date}` : ""}. Could you tell us a little more about the idea, the location and what you'd like delivered? Then we'll confirm availability and put together the best option for you.\n\nWarmly,\nBarva Vision`,
+    draft_reply: `Hi ${e.names},\n\nThank you so much for reaching out. We'd love to hear more${e.date ? ` about your plans for ${e.date}` : ""}. Could you tell us a little more about the idea, the location and what you'd like delivered? Then we'll confirm availability and put together the best option for you.\n\nWarmly,\nBarva Vision`,
   };
 }

@@ -67,7 +67,7 @@ html.theme-studio .hero-facts strong{font-family:var(--display);font-weight:700;
 .vf-corner.tr{top:18px;right:18px;border-left:0;border-bottom:0}
 .vf-corner.bl{bottom:18px;left:18px;border-right:0;border-top:0}
 .vf-corner.br{bottom:18px;right:18px;border-left:0;border-top:0}
-.vf-top,.vf-bottom{position:absolute;left:58px;right:58px;display:flex;justify-content:space-between;font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.14em;color:rgba(255,255,255,.85);z-index:2}
+.vf-top,.vf-bottom{position:absolute;left:58px;right:58px;display:flex;justify-content:space-between;font-family:'Jost',system-ui,sans-serif;font-size:12px;letter-spacing:.14em;color:rgba(255,255,255,.85);z-index:2}
 .vf-top{top:22px}.vf-bottom{bottom:22px}
 .vf-rec{display:flex;align-items:center;gap:8px}
 .vf-rec i{width:9px;height:9px;border-radius:50%;background:#ff4d3d;animation:vf-blink 1.2s steps(2) infinite}
@@ -123,5 +123,5 @@ html.theme-studio .cta-band{background:linear-gradient(120deg,#1e2025,#111214 70
 .bokeh-focus .f{position:absolute;width:18px;height:18px;border:2px solid #35d07f}
 .bokeh-focus .tl{top:0;left:0;border-right:0;border-bottom:0}.bokeh-focus .tr{top:0;right:0;border-left:0;border-bottom:0}
 .bokeh-focus .bl{bottom:0;left:0;border-right:0;border-top:0}.bokeh-focus .br{bottom:0;right:0;border-left:0;border-top:0}
-.bokeh-focus b{font-family:ui-monospace,Menlo,monospace;font-weight:500;font-size:clamp(10px,1.2vw,14px);letter-spacing:.3em;color:#fff}
+.bokeh-focus b{font-family:'Jost',system-ui,sans-serif;font-weight:500;font-size:clamp(10px,1.2vw,14px);letter-spacing:.3em;color:#fff}
 @media(prefers-reduced-motion:reduce){.bokeh span{animation:none}}

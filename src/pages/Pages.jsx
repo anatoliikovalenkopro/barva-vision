@@ -8,7 +8,7 @@ import FeaturedWork from "../components/FeaturedWork.jsx";
 import PageHero from "../components/PageHero.jsx";
 import { MusicHero, LiveHero, EventsHero } from "../components/ThemedHeroes.jsx";
 import Services from "../components/Services.jsx";
-import Work from "../components/Work.jsx";
+import Work, { thumb } from "../components/Work.jsx";
 import Process, { WEDDING_STEPS } from "../components/Process.jsx";
 import Prices from "../components/Prices.jsx";
 import Contact from "../components/Contact.jsx";
@@ -17,7 +17,17 @@ import WeddingHero from "../components/WeddingHero.jsx";
 import Booking from "../components/Booking.jsx";
 import Plan from "../components/Plan.jsx";
 
-const EQ = [40, 70, 55, 90, 62, 100, 48, 76, 58, 84, 44, 66];
+
+const filmThumb = (cat) => {
+  const f = FILMS.find((x) => x.cat === cat);
+  return f ? thumb(f.id) : null;
+};
+const HOME_TILES = [
+  { to: "/music-videos", title: "Music Video", text: "Performance, story and visual-led videos that look like your sound.", size: "t-big", img: filmThumb("Music Video") },
+  { to: "/live-shows", title: "Live Shows", text: "Concerts, gigs and festivals, filmed multi-angle and synced with your mix.", size: "t-wide", img: filmThumb("Concert") || PHOTOS.live?.[0]?.src },
+  { to: "/events", title: "Events", text: "Launches, parties and corporate nights.", size: "t-small", img: PHOTOS.events?.[0]?.src || null },
+  { to: "/weddings", title: "Weddings", text: "Soft, honest films. 2027 launch rates.", size: "t-small", img: PHOTOS.weddings?.[0]?.src || null },
+];
 
 export function HomePage() {
   return (
@@ -32,36 +42,17 @@ export function HomePage() {
             <h2>What are we <em>making?</em></h2>
           </Reveal>
           <div className="bento">
-            <Link to="/music-videos" className="bento-tile b-music">
-              <span className="bento-n">01</span>
-              <div className="bento-eq" aria-hidden="true">{EQ.map((h, i) => <i key={i} style={{ "--h": `${h}%`, animationDelay: `${(i % 5) * -0.2}s` }} />)}</div>
-              <h3>Music Video</h3>
-              <p>Performance, story and visual-led videos that look like your sound.</p>
-              <span className="bento-go">Explore →</span>
-            </Link>
-            <Link to="/live-shows" className="bento-tile b-live">
-              <span className="bento-n">02</span>
-              <span className="b-live-word" aria-hidden="true">LIVE</span>
-              <h3>Live Shows</h3>
-              <p>Concerts, gigs and festivals — multi-angle, synced with your mix.</p>
-              <span className="bento-go">Explore →</span>
-            </Link>
-            <Link to="/events" className="bento-tile b-events">
-              <span className="bento-n">03</span>
-              <h3>Events</h3>
-              <p>Launches, parties and corporate nights.</p>
-              <span className="bento-go">Explore →</span>
-            </Link>
-            <Link to="/weddings" className="bento-tile b-wedding">
-              <span className="bento-n">04</span>
-              <h3>Weddings</h3>
-              <p>Soft, honest films. 2027 launch rates.</p>
-              <span className="bento-go">Explore →</span>
-            </Link>
+            {HOME_TILES.map((t) => (
+              <Link key={t.to} to={t.to} className={`bento-tile ${t.size}${t.img ? " photo" : " plain"}`} style={t.img ? { backgroundImage: `url(${t.img})` } : undefined}>
+                <h3>{t.title}</h3>
+                <p>{t.text}</p>
+                <span className="bento-go">Explore →</span>
+              </Link>
+            ))}
             <Link to="/contact" className="bento-tile b-else">
               <div>
                 <h3>Something else in mind?</h3>
-                <p>Documentary, content for socials, a creative idea — if it needs a camera, tell us about it.</p>
+                <p>Documentary, content for socials, a creative idea. If it needs a camera, tell us about it.</p>
               </div>
               <span className="btn">Tell us your idea</span>
             </Link>
@@ -92,7 +83,7 @@ export function ServicePage({ path }) {
         <PhotoGallery photos={PHOTOS[p.morePhotos.key]} id={p.morePhotos.key} title={p.morePhotos.title} em={p.morePhotos.em} lead={p.morePhotos.lead} />
       )}
       <Process />
-      <Prices ids={[p.priceId]} title="Pricing" em="" lead="Starting price below — we confirm the final quote after a quick chat." />
+      <Prices ids={[p.priceId]} title="Pricing" em="" lead="Starting price below. We confirm the final quote after a quick chat." />
       <CtaBand service={p.service} />
     </>
   );
@@ -107,7 +98,7 @@ export function WeddingsPage({ onPrefill }) {
         items={WEDDING_SERVICES}
         title="Everything your day"
         em="deserves"
-        lead="From the first look to the last dance — wedding films made with care, colour and a lot of heart."
+        lead="From the first look to the last dance: wedding films made with care, colour and a lot of heart."
       />
       <Plan onPrefill={onPrefill} />
       {PHOTOS.weddings?.length > 0 && (
@@ -117,7 +108,7 @@ export function WeddingsPage({ onPrefill }) {
       <Process steps={WEDDING_STEPS} />
       <Prices
         ids={["wedding-films", "addons"]}
-        lead="Starting rates — every wedding is a little different, so every project is quoted to fit."
+        lead="Starting rates. Every wedding is a little different, so every project is quoted to fit."
       />
       <CtaBand title="Tell us about" em="your day." service="Wedding Film" button="Check your date" />
     </>
@@ -139,7 +130,7 @@ export function ContactPage({ prefill }) {
   return (
     <>
       <PageHero eyebrow="ABOUT & CONTACT" title="Let's make it" em="happen." visual={false} small
-        lead="A small, hands-on studio based in Alberta, filming across Canada. Tell us the idea and the date — we reply personally, usually within a day or two." />
+        lead="A small, hands-on studio based in Alberta, filming across Canada. Tell us the idea and the date and we'll reply personally, usually within a day or two." />
       <Contact prefill={prefill} about />
     </>
   );

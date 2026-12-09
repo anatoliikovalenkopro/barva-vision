@@ -11,16 +11,16 @@ import WorkPage from "./pages/WorkPage.jsx";
 import ServicesPage from "./pages/ServicesPage.jsx";
 
 const TITLES = {
-  "/": "Barva Vision — Video Production Company | Alberta & Canada",
-  "/music-videos": "Music Video — Barva Vision",
-  "/live-shows": "Live Shows & Concert Videography — Barva Vision",
-  "/events": "Event Videography — Barva Vision",
-  "/weddings": "Wedding Films — Barva Vision",
-  "/prices": "Prices — Barva Vision",
-  "/work": "Work — Barva Vision",
-  "/services": "Services — Barva Vision",
-  "/about": "About & Contact — Barva Vision",
-  "/contact": "About & Contact — Barva Vision",
+  "/": "Barva Vision | Video Production Company in Alberta & Canada",
+  "/music-videos": "Music Video | Barva Vision",
+  "/live-shows": "Live Shows & Concert Videography | Barva Vision",
+  "/events": "Event Videography | Barva Vision",
+  "/weddings": "Wedding Films | Barva Vision",
+  "/prices": "Prices | Barva Vision",
+  "/work": "Work | Barva Vision",
+  "/services": "Services | Barva Vision",
+  "/about": "About & Contact | Barva Vision",
+  "/contact": "About & Contact | Barva Vision",
 };
 
 export default function App() {

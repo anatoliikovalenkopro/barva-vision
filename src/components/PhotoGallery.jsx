@@ -125,7 +125,7 @@ export default function PhotoGallery({ photos, eyebrow = "PHOTOGRAPHY", title, e
               <span className="pg-price-label">Photography</span>
               <b>{price.price.replace("/hr", "")}<small>/hour</small></b>
             </div>
-            <p>Concerts, portraits, weddings and events — one hourly rate, colour-edited high-resolution photos.</p>
+            <p>Concerts, portraits, weddings and events. One hourly rate, colour-edited high-resolution photos.</p>
             <Link className="btn btn-sm" to={contactLink("Photography")}>Book photos</Link>
           </div>
         )}

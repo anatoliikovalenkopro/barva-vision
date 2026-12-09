@@ -9,7 +9,7 @@ export function rateLimit({ name, windowMs, max }) {
     const recent = (hits.get(key) || []).filter((t) => now - t < windowMs);
     if (recent.length >= max) {
       res.setHeader("Retry-After", Math.ceil(windowMs / 1000));
-      return res.status(429).json({ error: "Too many requests — please try again in a little while." });
+      return res.status(429).json({ error: "Too many requests. Please try again in a little while." });
     }
     recent.push(now);
     hits.set(key, recent);

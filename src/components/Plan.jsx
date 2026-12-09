@@ -19,7 +19,7 @@ export default function Plan({ onPrefill }) {
         <Reveal className="section-head center">
           <div className="eyebrow"><span className="rule" />PLAN YOUR FILM<span className="rule" /></div>
           <h2>Let's shape your <em>film</em></h2>
-          <p className="lead">Three little tools to help you imagine your wedding film — try one, then share it with us.</p>
+          <p className="lead">Three little tools to help you imagine your wedding film. Try one, then share it with us.</p>
         </Reveal>
 
         <div className="tabs center">

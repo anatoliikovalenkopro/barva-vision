@@ -18,7 +18,7 @@ html.theme-studio.theme-music .cta-band{background:linear-gradient(110deg,#2a0f2
 html.theme-studio.theme-music .tab.active{background:linear-gradient(90deg,#ff4f9a,#8b5cff);border-color:transparent;color:#fff}
 
 .music-hero{padding:clamp(28px,3.5vw,48px) 0 clamp(20px,2.5vw,32px);background:radial-gradient(ellipse at 15% 10%,rgba(255,79,154,.18),transparent 50%),radial-gradient(ellipse at 90% 80%,rgba(139,92,255,.2),transparent 50%),var(--cream);overflow:hidden}
-.mh-tag{font-family:ui-monospace,Menlo,monospace;font-size:12px;letter-spacing:.24em;color:var(--muted);margin-bottom:14px}
+.mh-tag{font-family:'Jost',system-ui,sans-serif;font-size:12px;letter-spacing:.24em;color:var(--muted);margin-bottom:14px}
 .mh-tag span{color:#ff4f9a;margin-right:10px}
 .mh-title{font-size:clamp(28px,3.4vw,50px);line-height:.95}
 .mh-title{margin-bottom:18px}
@@ -32,7 +32,7 @@ html.theme-studio.theme-music .tab.active{background:linear-gradient(90deg,#ff4f
 /* services as a tracklist */
 html.theme-studio.theme-music #services .services-grid{flex-direction:column;gap:0;counter-reset:track;border-top:1px solid var(--line)}
 html.theme-studio.theme-music #services .svc{counter-increment:track;flex:none;width:100%;min-width:0;display:grid;grid-template-columns:70px 1.1fr 1.6fr;align-items:center;gap:20px;padding:26px 8px;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0}
-html.theme-studio.theme-music #services .svc::before{content:counter(track,decimal-leading-zero);font-family:ui-monospace,Menlo,monospace;font-size:14px;color:#ff4f9a}
+html.theme-studio.theme-music #services .svc::before{content:counter(track,decimal-leading-zero);font-family:'Jost',system-ui,sans-serif;font-size:14px;color:#ff4f9a}
 html.theme-studio.theme-music #services .svc:hover{transform:none;box-shadow:none;background:linear-gradient(90deg,rgba(255,79,154,.08),transparent)}
 html.theme-studio.theme-music #services .svc-icon{display:none}
 html.theme-studio.theme-music #services .svc h3{margin:0;font-size:clamp(20px,2.4vw,28px);text-transform:uppercase;font-weight:800}

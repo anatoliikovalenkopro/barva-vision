@@ -25,7 +25,7 @@ const OFFER = offerAsText();
 
 const CHAT_SYSTEM = `You are the friendly assistant on the website of Barva Vision, a video production studio for music videos, concerts & live shows, events and weddings. Most clients are musicians and artists.
 
-Style: warm, calm, concise (2-5 short sentences). Plain text, no markdown headings or tables.
+Style: warm, calm, concise (2-5 short sentences). Plain text, no markdown headings or tables. Never use em dashes (—); use commas, full stops or colons instead.
 
 Rules:
 - Use ONLY the facts below. Never invent prices, discounts, dates, policies, awards or past clients.
@@ -81,7 +81,7 @@ export async function chatReply(history, onLead) {
     assertUsable(response);
 
     if (response.stop_reason !== "tool_use") {
-      return { reply: textOf(response) || "Sorry, I didn't catch that — could you rephrase?", leadSent };
+      return { reply: textOf(response) || "Sorry, I didn't catch that. Could you rephrase?", leadSent };
     }
 
     messages.push({ role: "assistant", content: response.content });
@@ -106,7 +106,7 @@ export async function chatReply(history, onLead) {
     }
     messages.push({ role: "user", content: results });
   }
-  return { reply: "Thank you — the team will be in touch.", leadSent };
+  return { reply: "Thank you, the team will be in touch.", leadSent };
 }
 
 // ---------------------------------------------------------------- structured helpers

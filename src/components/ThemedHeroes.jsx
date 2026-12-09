@@ -15,7 +15,7 @@ export function MusicHero({ lead, service }) {
   return (
     <section className="music-hero">
       <div className="wrap">
-        <div className="mh-tag"><span>01</span> MUSIC VIDEO</div>
+        <div className="mh-tag">MUSIC VIDEO</div>
         <h1 className="mh-title">Videos that look like <span>your sound</span></h1>
         <div className="mh-row">
           <p className="lead">{lead}</p>
@@ -39,7 +39,7 @@ export function LiveHero({ lead, service }) {
           <span className="gp-foot">NOW BOOKING 2027 · MULTI-CAM · 4K</span>
         </div>
         <div className="live-copy">
-          <div className="live-tag">02 — LIVE SHOWS</div>
+          <div className="live-tag">LIVE SHOWS</div>
           <h1>Your set, filmed like it felt.</h1>
           <p className="lead">{lead}</p>
           <Actions service={service} />
@@ -64,7 +64,7 @@ export function EventsHero({ lead, service }) {
     <section className="events-hero">
       <div className="wrap events-grid">
         <div>
-          <div className="ev-tag">03 / EVENTS</div>
+          <div className="ev-tag">EVENTS</div>
           <h1>The energy of the room, <em>on film.</em></h1>
           <p className="lead">{lead}</p>
           <Actions service={service} />

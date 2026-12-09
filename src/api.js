@@ -42,7 +42,7 @@ async function sendEnquiry(body) {
       res = await fetch(FORM_ENDPOINT, {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ ...e, _subject: `New enquiry (${e.service || "general"}) — ${e.names}`, _replyto: e.email }),
+        body: JSON.stringify({ ...e, _subject: `New enquiry (${e.service || "general"}): ${e.names}`, _replyto: e.email }),
       });
     } catch {
       throw new Error("Can't send right now. Please try again shortly.");
@@ -53,10 +53,10 @@ async function sendEnquiry(body) {
 
   // No form service configured yet: open the visitor's email app instead.
   const text = [
-    `Name: ${e.names}`, `Email: ${e.email}`, `Date: ${e.date || "—"}`,
-    `Venue / city: ${e.venue || "—"}`, `Interested in: ${e.service || "—"}`, "", e.message,
+    `Name: ${e.names}`, `Email: ${e.email}`, `Date: ${e.date || "not given"}`,
+    `Venue / city: ${e.venue || "not given"}`, `Interested in: ${e.service || "not given"}`, "", e.message,
   ].join("\n");
-  location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`Enquiry (${e.service || "general"}) — ${e.names}`)}&body=${encodeURIComponent(text)}`;
+  location.href = `mailto:${CONTACT.email}?subject=${encodeURIComponent(`Enquiry (${e.service || "general"}): ${e.names}`)}&body=${encodeURIComponent(text)}`;
   return { ok: true, via: "mailto" };
 }
 

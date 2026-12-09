@@ -58,12 +58,12 @@ export default function Contact({ prefill, about = false }) {
                 <em>Barva</em> means colour.
               </p>
               <p className="about-mini-body">
-                I'm here to capture your moments as they really feel — so you can keep the memories and relive them again
+                I'm here to capture your moments as they really feel, so you can keep the memories and relive them again
                 and again.
               </p>
             </div>
           ) : (
-            <p className="contact-intro">Prefer email or Instagram? Reach us directly — or fill in the form and we'll get back to you.</p>
+            <p className="contact-intro">Prefer email or Instagram? Reach us directly, or fill in the form and we'll get back to you.</p>
           )}
           <div className="contact-list">
             <div><span>EMAIL</span><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></div>
@@ -87,7 +87,7 @@ export default function Contact({ prefill, about = false }) {
                     If nothing opened, just email us at <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.
                   </>
                 ) : (
-                  "Your enquiry is with us. We'll reply personally by email — usually within a day or two."
+                  "Your enquiry is with us. We'll reply personally by email, usually within a day or two."
                 )}
               </p>
               <button className="btn btn-ghost btn-sm" style={{ marginTop: 20 }} onClick={() => { setForm(EMPTY); setStatus("idle"); }}>

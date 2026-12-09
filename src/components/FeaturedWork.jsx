@@ -37,7 +37,7 @@ export default function FeaturedWork() {
         </div>
         <div className="fw-grid">
           {FILMS.slice(0, 3).map((f) => (
-            <button key={f.id} className="fw-card" onClick={() => setPlaying(f)} aria-label={`Play ${f.artist} — ${f.song}`}>
+            <button key={f.id} className="fw-card" onClick={() => setPlaying(f)} aria-label={`Play ${f.artist}, ${f.song}`}>
               <img src={thumb(f.id)} alt="" loading="lazy" />
               <span className="fw-shade" />
               <span className="fw-play"><Icon name="play" /></span>
