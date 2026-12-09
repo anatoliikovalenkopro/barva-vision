@@ -119,7 +119,7 @@ export function PricesPage() {
   return (
     <>
       <PageHero eyebrow="PRICES" title="Clear, honest" em="pricing." visual={false}
-        lead="Special prices right now: music videos from C$400, live shows from C$250, events C$200/hour. Photography C$150/hour, and wedding films from C$400 at 2027 launch rates." />
+        lead="Music videos from C$250, live shows C$250 for up to 5 songs or C$500 for 6 to 10, events C$200/hour, photography C$150/hour, and wedding films from C$400 at 2027 launch rates." />
       <Prices title="All" em="services" lead="" tint="" />
       <CtaBand />
     </>

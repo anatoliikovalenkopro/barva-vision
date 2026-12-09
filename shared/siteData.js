@@ -75,13 +75,16 @@ export const PRICING = [
   {
     id: "music-videos", tab: "Music Video", title: "Music Video",
     tiers: [
-      { name: "MUSIC VIDEO", from: true, price: "C$500", early: "C$400", desc: "Every song is different. Tell us your idea and we'll tailor the quote.", feats: ["Concept & planning chat", "Cinema-camera shoot", "Editing & colour grading", "4K delivery", "Vertical cuts for socials on request"] },
+      { name: "SIMPLE", price: "C$500", early: "C$250", desc: "One location, one shoot day, up to 4 hours.", feats: ["Concept & planning chat", "Cinema-camera shoot", "Editing & colour grading", "4K delivery"] },
+      { name: "MULTI-LOCATION", price: "C$1,000", early: "C$500", desc: "Several locations, more than one shoot day.", popular: true, feats: ["Concept & shot planning", "Multiple locations", "More than one shoot day", "Editing & colour grading", "4K delivery + vertical cuts for socials"] },
+      { name: "FULL PRODUCTION", from: true, price: "C$2,500", desc: "A full crew for bigger ideas and a cinematic finish.", feats: ["Pre-production: concept, shot list, locations, schedule", "Director of photography + camera operator", "Gaffer and lighting crew", "Edit, colour grade and sound polish", "4K delivery + vertical cuts for socials"] },
     ],
   },
   {
     id: "live-shows", tab: "Live Shows", title: "Live Shows",
     tiers: [
-      { name: "LIVE PERFORMANCE", from: true, price: "C$500", early: "C$250", desc: "Final price depends on set length, venue and number of cameras.", feats: ["Multi-angle filming", "Audio sync with your board mix", "Full set and/or highlight film", "Colour grading", "4K delivery"] },
+      { name: "SHORT SET", price: "C$250", desc: "1 to 5 songs.", feats: ["Multi-angle filming", "Audio sync with your board mix", "Full set and/or highlight film", "Colour grading", "4K delivery"] },
+      { name: "FULL SET", price: "C$500", desc: "6 to 10 songs.", popular: true, feats: ["Multi-angle filming", "Audio sync with your board mix", "Full set and/or highlight film", "Colour grading", "4K delivery"] },
     ],
   },
   {
@@ -122,10 +125,12 @@ export function offerAsText() {
   lines.push(`Studio: Barva Vision, video production: music videos, live shows (concerts, gigs, festivals), events and weddings, plus concert and artist photography. Most clients are musicians and artists. Based in ${CONTACT.base}, available ${CONTACT.reach.replace(/^Across/, "across")}.`);
   for (const id of ["music-videos", "live-shows", "events", "photography"]) {
     const c = find(id);
-    const t = c.tiers[0];
-    const fr = t.from ? "from " : "";
-    const price = t.early ? `special price ${fr}${t.early} (regular ${fr}${t.price})` : `${fr}${t.price}`;
-    lines.push(`${c.title}: ${price}. ${t.desc} Includes: ${t.feats.join(", ")}.`);
+    const parts = c.tiers.map((t) => {
+      const fr = t.from ? "from " : "";
+      const price = t.early ? `special price ${fr}${t.early} (regular ${fr}${t.price})` : `${fr}${t.price}`;
+      return `${c.tiers.length > 1 ? `${t.name.toLowerCase()} ` : ""}${price} (${t.desc.replace(/\.$/, "").replace(/^./, (ch) => ch.toLowerCase())})`;
+    });
+    lines.push(`${c.title}: ${parts.join("; ")}. Includes: ${c.tiers[0].feats.join(", ")}.`);
   }
   lines.push(`Weddings: now booking ${BOOKING.year}. The first ${BOOKING.totalSpots} weddings get special launch rates (${BOOKING.spotsLeft} of ${BOOKING.totalSpots} launch spots currently available).`);
   lines.push("Wedding Film packages (launch rate, regular price in brackets):");

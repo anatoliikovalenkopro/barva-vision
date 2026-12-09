@@ -4,7 +4,9 @@ import { PRICING, BOOKING, CONTACT } from "./siteData.js";
 const wf = PRICING.find((c) => c.id === "wedding-films");
 const addons = PRICING.find((c) => c.id === "addons");
 const find = (id) => {
-  const t = PRICING.find((c) => c.id === id).tiers[0];
+  const tiers = PRICING.find((c) => c.id === id).tiers;
+  const t = tiers[0];
+  if (tiers.length > 1) return `from ${t.early || t.price}`;
   return `${t.from ? "from " : ""}${t.early || t.price}${t.early ? ` instead of ${t.price}` : ""}`;
 };
 
